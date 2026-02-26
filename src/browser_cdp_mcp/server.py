@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import atexit
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 import os
 from typing import Any
 
@@ -15,7 +18,37 @@ except ImportError:  # pragma: no cover - compatibility path
 
 
 mcp = FastMCP("browser-cdp-framework")
-browser_manager = BrowserManager()
+
+
+class BrowserRuntime:
+    """Run sync Playwright manager calls on one dedicated thread."""
+
+    def __init__(self) -> None:
+        self._manager = BrowserManager()
+        self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="browser-cdp-mcp")
+        self._shutdown = False
+
+    async def invoke(self, method_name: str, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        if self._shutdown:
+            raise RuntimeError("Browser runtime is shut down.")
+
+        method = getattr(self._manager, method_name)
+        loop = asyncio.get_running_loop()
+        return await loop.run_in_executor(self._executor, partial(method, *args, **kwargs))
+
+    def shutdown(self) -> None:
+        if self._shutdown:
+            return
+        self._shutdown = True
+        try:
+            future = self._executor.submit(self._manager.close_browser)
+            future.result(timeout=10)
+        except Exception:
+            pass
+        self._executor.shutdown(wait=True, cancel_futures=False)
+
+
+browser_runtime = BrowserRuntime()
 
 
 def _success(payload: dict[str, Any]) -> dict[str, Any]:
@@ -30,56 +63,50 @@ def _failure(exc: Exception) -> dict[str, Any]:
     }
 
 
-@mcp.tool()
-def browser_status() -> dict[str, Any]:
-    """Get browser, CDP, and tab status."""
+async def _invoke(method_name: str, *args: Any, **kwargs: Any) -> dict[str, Any]:
     try:
-        return _success(browser_manager.status())
+        return _success(await browser_runtime.invoke(method_name, *args, **kwargs))
     except Exception as exc:  # pragma: no cover - runtime safety for MCP tooling
         return _failure(exc)
 
 
 @mcp.tool()
-def launch_browser(
+async def browser_status() -> dict[str, Any]:
+    """Get browser, CDP, and tab status."""
+    return await _invoke("status")
+
+
+@mcp.tool()
+async def launch_browser(
     headless: bool = True,
     cdp_port: int = DEFAULT_CDP_PORT,
     channel: str | None = None,
     slow_mo_ms: int = 0,
 ) -> dict[str, Any]:
     """Launch Chromium and keep it alive in this server process."""
-    try:
-        return _success(
-            browser_manager.launch_browser(
-                headless=headless,
-                cdp_port=cdp_port,
-                channel=channel,
-                slow_mo_ms=slow_mo_ms,
-            )
-        )
-    except Exception as exc:
-        return _failure(exc)
+    return await _invoke(
+        "launch_browser",
+        headless=headless,
+        cdp_port=cdp_port,
+        channel=channel,
+        slow_mo_ms=slow_mo_ms,
+    )
 
 
 @mcp.tool()
-def connect_browser(cdp_url: str) -> dict[str, Any]:
+async def connect_browser(cdp_url: str) -> dict[str, Any]:
     """Connect to an existing Chromium instance via CDP HTTP URL."""
-    try:
-        return _success(browser_manager.connect_browser(cdp_url))
-    except Exception as exc:
-        return _failure(exc)
+    return await _invoke("connect_browser", cdp_url)
 
 
 @mcp.tool()
-def create_tab(url: str = "about:blank") -> dict[str, Any]:
+async def create_tab(url: str = "about:blank") -> dict[str, Any]:
     """Create a new tab and optionally navigate to a URL."""
-    try:
-        return _success(browser_manager.create_tab(url))
-    except Exception as exc:
-        return _failure(exc)
+    return await _invoke("create_tab", url)
 
 
 @mcp.tool()
-def open_url(
+async def open_url(
     url: str,
     tab_id: str | None = None,
     new_tab: bool = False,
@@ -87,67 +114,48 @@ def open_url(
     timeout_ms: int = 30_000,
 ) -> dict[str, Any]:
     """Open a URL in the active tab, specific tab, or a new tab."""
-    try:
-        return _success(
-            browser_manager.open_url(
-                url,
-                tab_id=tab_id,
-                new_tab=new_tab,
-                wait_until=wait_until,
-                timeout_ms=timeout_ms,
-            )
-        )
-    except Exception as exc:
-        return _failure(exc)
+    return await _invoke(
+        "open_url",
+        url,
+        tab_id=tab_id,
+        new_tab=new_tab,
+        wait_until=wait_until,
+        timeout_ms=timeout_ms,
+    )
 
 
 @mcp.tool()
-def list_tabs() -> dict[str, Any]:
+async def list_tabs() -> dict[str, Any]:
     """List all tabs for the connected browser."""
-    try:
-        return _success(browser_manager.list_tabs())
-    except Exception as exc:
-        return _failure(exc)
+    return await _invoke("list_tabs")
 
 
 @mcp.tool()
-def switch_tab(tab_id: str) -> dict[str, Any]:
+async def switch_tab(tab_id: str) -> dict[str, Any]:
     """Switch active tab by tab_id."""
-    try:
-        return _success(browser_manager.switch_tab(tab_id))
-    except Exception as exc:
-        return _failure(exc)
+    return await _invoke("switch_tab", tab_id)
 
 
 @mcp.tool()
-def execute_javascript(
+async def execute_javascript(
     script: str,
     tab_id: str | None = None,
     arg: Any = None,
 ) -> dict[str, Any]:
     """Execute JavaScript in a tab and return the result."""
-    try:
-        return _success(browser_manager.execute_javascript(script, tab_id=tab_id, arg=arg))
-    except Exception as exc:
-        return _failure(exc)
+    return await _invoke("execute_javascript", script, tab_id=tab_id, arg=arg)
 
 
 @mcp.tool()
-def close_tab(tab_id: str | None = None) -> dict[str, Any]:
+async def close_tab(tab_id: str | None = None) -> dict[str, Any]:
     """Close one tab by id or the active tab."""
-    try:
-        return _success(browser_manager.close_tab(tab_id))
-    except Exception as exc:
-        return _failure(exc)
+    return await _invoke("close_tab", tab_id)
 
 
 @mcp.tool()
-def close_browser() -> dict[str, Any]:
+async def close_browser() -> dict[str, Any]:
     """Close browser and release Playwright resources."""
-    try:
-        return _success(browser_manager.close_browser())
-    except Exception as exc:
-        return _failure(exc)
+    return await _invoke("close_browser")
 
 
 def main() -> None:
@@ -160,10 +168,7 @@ def main() -> None:
 
 @atexit.register
 def _cleanup() -> None:
-    try:
-        browser_manager.close_browser()
-    except Exception:
-        pass
+    browser_runtime.shutdown()
 
 
 if __name__ == "__main__":
