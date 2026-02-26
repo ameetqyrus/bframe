@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "browser-cdp-mcp"
+version = "0.1.0"
+description = "Persistent Chromium browser controlled via MCP tools (Playwright + CDP)"
+readme = "readme.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+dependencies = [
+    "fastmcp>=2.0",
+    "playwright>=1.40",
+]
+
+[project.scripts]
+browser-cdp-mcp = "browser_cdp_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["browser_cdp_mcp*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
