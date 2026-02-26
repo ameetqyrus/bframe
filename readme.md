@@ -92,10 +92,13 @@ MCP_TRANSPORT=stdio browser-cdp-mcp
 8. `execute_javascript(script, tab_id=None, arg=None)`
    - Runs JS in the selected tab and returns result.
 
-9. `close_tab(tab_id=None)`
+9. `capture_screenshot(output_path, tab_id=None, full_page=True, image_type="png", quality=None, omit_background=False)`
+   - Captures a screenshot for evidence/debugging.
+
+10. `close_tab(tab_id=None)`
    - Closes one tab (active if omitted).
 
-10. `close_browser`
+11. `close_browser`
     - Closes browser and Playwright resources.
 
 ---
@@ -131,3 +134,27 @@ Use this shape in your MCP client config (adjust paths for your machine):
 ```
 
 Then your agent can call the browser tools directly.
+
+---
+
+## OrangeHRM test harness app (evidence generator)
+
+This repo includes a harness app that drives this MCP server as a client and writes evidence artifacts:
+
+```bash
+python3 scripts/orangehrm_mcp_harness.py
+```
+
+Outputs:
+
+- `artifacts/orangehrm-harness/<run-id>/report.json`
+- `artifacts/orangehrm-harness/<run-id>/report.md`
+- screenshots captured via MCP tools
+
+The harness validates:
+
+- browser launch and CDP endpoint
+- OrangeHRM login page load and controls present
+- login submission + dashboard load
+- second-tab navigation to OrangeHRM open-source page
+- tab listing/switching and clean browser shutdown

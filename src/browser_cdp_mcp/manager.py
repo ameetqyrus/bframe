@@ -6,6 +6,7 @@ import json
 import threading
 import time
 import uuid
+from pathlib import Path
 from typing import Any
 from urllib.error import URLError
 from urllib.request import Request, urlopen
@@ -227,6 +228,55 @@ class BrowserManager:
             return {
                 "tab_id": resolved_tab_id,
                 "result": _json_safe(result),
+                **self.status(),
+            }
+
+    def capture_screenshot(
+        self,
+        output_path: str,
+        *,
+        tab_id: str | None = None,
+        full_page: bool = True,
+        image_type: str = "png",
+        quality: int | None = None,
+        omit_background: bool = False,
+    ) -> dict[str, Any]:
+        """Capture a screenshot for a tab and save it to disk."""
+        with self._lock:
+            self._require_browser_locked()
+            self._sync_tabs_locked()
+            page, resolved_tab_id = self._resolve_target_page_locked(tab_id)
+            self._active_tab_id = resolved_tab_id
+
+            normalized_type = image_type.lower()
+            if normalized_type not in {"png", "jpeg"}:
+                raise ValueError("image_type must be one of: png, jpeg")
+
+            target_path = Path(output_path).expanduser()
+            if not target_path.is_absolute():
+                target_path = Path.cwd() / target_path
+            target_path.parent.mkdir(parents=True, exist_ok=True)
+
+            screenshot_kwargs: dict[str, Any] = {
+                "path": str(target_path),
+                "full_page": full_page,
+                "type": normalized_type,
+                "omit_background": omit_background,
+            }
+            if normalized_type == "jpeg":
+                jpeg_quality = 90 if quality is None else int(quality)
+                if not 0 <= jpeg_quality <= 100:
+                    raise ValueError("quality must be between 0 and 100 for jpeg screenshots")
+                screenshot_kwargs["quality"] = jpeg_quality
+
+            page.screenshot(**screenshot_kwargs)
+
+            size_bytes = target_path.stat().st_size if target_path.exists() else 0
+            return {
+                "message": "Screenshot captured.",
+                "tab_id": resolved_tab_id,
+                "output_path": str(target_path),
+                "file_size_bytes": size_bytes,
                 **self.status(),
             }
 

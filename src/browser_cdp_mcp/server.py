@@ -147,6 +147,27 @@ async def execute_javascript(
 
 
 @mcp.tool()
+async def capture_screenshot(
+    output_path: str,
+    tab_id: str | None = None,
+    full_page: bool = True,
+    image_type: str = "png",
+    quality: int | None = None,
+    omit_background: bool = False,
+) -> dict[str, Any]:
+    """Capture a screenshot for a tab and save it to disk."""
+    return await _invoke(
+        "capture_screenshot",
+        output_path,
+        tab_id=tab_id,
+        full_page=full_page,
+        image_type=image_type,
+        quality=quality,
+        omit_background=omit_background,
+    )
+
+
+@mcp.tool()
 async def close_tab(tab_id: str | None = None) -> dict[str, Any]:
     """Close one tab by id or the active tab."""
     return await _invoke("close_tab", tab_id)
