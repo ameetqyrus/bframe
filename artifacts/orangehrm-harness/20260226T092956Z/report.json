@@ -1,0 +1,1009 @@
+{
+  "run_id": "20260226T092956Z",
+  "started_at": "2026-02-26T09:29:56.394198+00:00",
+  "finished_at": "2026-02-26T09:30:13.762696+00:00",
+  "success": true,
+  "failure": null,
+  "server_command": "python3",
+  "server_args": [
+    "-m",
+    "browser_cdp_mcp"
+  ],
+  "orangehrm_login_url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+  "orangehrm_open_source_url": "https://www.orangehrm.com/open-source",
+  "key_assertions": {
+    "tool_count": 11,
+    "has_capture_screenshot_tool": true,
+    "browser_launch_ok": true,
+    "cdp_http_url": "http://127.0.0.1:34125",
+    "login_form_detected": true,
+    "login_page_title": "OrangeHRM",
+    "login_submit_dispatched": true,
+    "dashboard_loaded": true,
+    "dashboard_url": "https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index",
+    "dashboard_breadcrumb": "Dashboard",
+    "open_source_url": "https://www.orangehrm.com/open-source",
+    "open_source_title": "Open Source | OrangeHRM",
+    "tab_count_after_open_source": 2,
+    "active_tab_after_switch": "0183a68b"
+  },
+  "screenshots": [
+    "/workspace/artifacts/orangehrm-harness/20260226T092956Z/01_login_page.png",
+    "/workspace/artifacts/orangehrm-harness/20260226T092956Z/02_dashboard.png",
+    "/workspace/artifacts/orangehrm-harness/20260226T092956Z/03_open_source_page.png"
+  ],
+  "steps": [
+    {
+      "step": "initialize",
+      "started_at": "2026-02-26T09:29:56.397855+00:00",
+      "ended_at": "2026-02-26T09:29:56.762176+00:00",
+      "duration_ms": 364,
+      "ok": true,
+      "input": null,
+      "output": {
+        "meta": null,
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {},
+          "logging": null,
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": false
+          },
+          "tools": {
+            "listChanged": false
+          },
+          "completions": null,
+          "tasks": null
+        },
+        "serverInfo": {
+          "name": "browser-cdp-framework",
+          "title": null,
+          "version": "1.26.0",
+          "websiteUrl": null,
+          "icons": null
+        },
+        "instructions": null
+      },
+      "error": null
+    },
+    {
+      "step": "list_tools",
+      "started_at": "2026-02-26T09:29:56.762189+00:00",
+      "ended_at": "2026-02-26T09:29:56.764881+00:00",
+      "duration_ms": 2,
+      "ok": true,
+      "input": null,
+      "output": {
+        "meta": null,
+        "nextCursor": null,
+        "tools": [
+          {
+            "name": "browser_status",
+            "title": null,
+            "description": "Get browser, CDP, and tab status.",
+            "inputSchema": {
+              "properties": {},
+              "title": "browser_statusArguments",
+              "type": "object"
+            },
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "browser_statusDictOutput",
+              "type": "object"
+            },
+            "icons": null,
+            "annotations": null,
+            "meta": null,
+            "execution": null
+          },
+          {
+            "name": "launch_browser",
+            "title": null,
+            "description": "Launch Chromium and keep it alive in this server process.",
+            "inputSchema": {
+              "properties": {
+                "headless": {
+                  "default": true,
+                  "title": "Headless",
+                  "type": "boolean"
+                },
+                "cdp_port": {
+                  "default": 9222,
+                  "title": "Cdp Port",
+                  "type": "integer"
+                },
+                "channel": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Channel"
+                },
+                "slow_mo_ms": {
+                  "default": 0,
+                  "title": "Slow Mo Ms",
+                  "type": "integer"
+                }
+              },
+              "title": "launch_browserArguments",
+              "type": "object"
+            },
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "launch_browserDictOutput",
+              "type": "object"
+            },
+            "icons": null,
+            "annotations": null,
+            "meta": null,
+            "execution": null
+          },
+          {
+            "name": "connect_browser",
+            "title": null,
+            "description": "Connect to an existing Chromium instance via CDP HTTP URL.",
+            "inputSchema": {
+              "properties": {
+                "cdp_url": {
+                  "title": "Cdp Url",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "cdp_url"
+              ],
+              "title": "connect_browserArguments",
+              "type": "object"
+            },
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "connect_browserDictOutput",
+              "type": "object"
+            },
+            "icons": null,
+            "annotations": null,
+            "meta": null,
+            "execution": null
+          },
+          {
+            "name": "create_tab",
+            "title": null,
+            "description": "Create a new tab and optionally navigate to a URL.",
+            "inputSchema": {
+              "properties": {
+                "url": {
+                  "default": "about:blank",
+                  "title": "Url",
+                  "type": "string"
+                }
+              },
+              "title": "create_tabArguments",
+              "type": "object"
+            },
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "create_tabDictOutput",
+              "type": "object"
+            },
+            "icons": null,
+            "annotations": null,
+            "meta": null,
+            "execution": null
+          },
+          {
+            "name": "open_url",
+            "title": null,
+            "description": "Open a URL in the active tab, specific tab, or a new tab.",
+            "inputSchema": {
+              "properties": {
+                "url": {
+                  "title": "Url",
+                  "type": "string"
+                },
+                "tab_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Tab Id"
+                },
+                "new_tab": {
+                  "default": false,
+                  "title": "New Tab",
+                  "type": "boolean"
+                },
+                "wait_until": {
+                  "default": "load",
+                  "title": "Wait Until",
+                  "type": "string"
+                },
+                "timeout_ms": {
+                  "default": 30000,
+                  "title": "Timeout Ms",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "title": "open_urlArguments",
+              "type": "object"
+            },
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "open_urlDictOutput",
+              "type": "object"
+            },
+            "icons": null,
+            "annotations": null,
+            "meta": null,
+            "execution": null
+          },
+          {
+            "name": "list_tabs",
+            "title": null,
+            "description": "List all tabs for the connected browser.",
+            "inputSchema": {
+              "properties": {},
+              "title": "list_tabsArguments",
+              "type": "object"
+            },
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "list_tabsDictOutput",
+              "type": "object"
+            },
+            "icons": null,
+            "annotations": null,
+            "meta": null,
+            "execution": null
+          },
+          {
+            "name": "switch_tab",
+            "title": null,
+            "description": "Switch active tab by tab_id.",
+            "inputSchema": {
+              "properties": {
+                "tab_id": {
+                  "title": "Tab Id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "tab_id"
+              ],
+              "title": "switch_tabArguments",
+              "type": "object"
+            },
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "switch_tabDictOutput",
+              "type": "object"
+            },
+            "icons": null,
+            "annotations": null,
+            "meta": null,
+            "execution": null
+          },
+          {
+            "name": "execute_javascript",
+            "title": null,
+            "description": "Execute JavaScript in a tab and return the result.",
+            "inputSchema": {
+              "properties": {
+                "script": {
+                  "title": "Script",
+                  "type": "string"
+                },
+                "tab_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Tab Id"
+                },
+                "arg": {
+                  "default": null,
+                  "title": "Arg"
+                }
+              },
+              "required": [
+                "script"
+              ],
+              "title": "execute_javascriptArguments",
+              "type": "object"
+            },
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "execute_javascriptDictOutput",
+              "type": "object"
+            },
+            "icons": null,
+            "annotations": null,
+            "meta": null,
+            "execution": null
+          },
+          {
+            "name": "capture_screenshot",
+            "title": null,
+            "description": "Capture a screenshot for a tab and save it to disk.",
+            "inputSchema": {
+              "properties": {
+                "output_path": {
+                  "title": "Output Path",
+                  "type": "string"
+                },
+                "tab_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Tab Id"
+                },
+                "full_page": {
+                  "default": true,
+                  "title": "Full Page",
+                  "type": "boolean"
+                },
+                "image_type": {
+                  "default": "png",
+                  "title": "Image Type",
+                  "type": "string"
+                },
+                "quality": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Quality"
+                },
+                "omit_background": {
+                  "default": false,
+                  "title": "Omit Background",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "output_path"
+              ],
+              "title": "capture_screenshotArguments",
+              "type": "object"
+            },
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "capture_screenshotDictOutput",
+              "type": "object"
+            },
+            "icons": null,
+            "annotations": null,
+            "meta": null,
+            "execution": null
+          },
+          {
+            "name": "close_tab",
+            "title": null,
+            "description": "Close one tab by id or the active tab.",
+            "inputSchema": {
+              "properties": {
+                "tab_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Tab Id"
+                }
+              },
+              "title": "close_tabArguments",
+              "type": "object"
+            },
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "close_tabDictOutput",
+              "type": "object"
+            },
+            "icons": null,
+            "annotations": null,
+            "meta": null,
+            "execution": null
+          },
+          {
+            "name": "close_browser",
+            "title": null,
+            "description": "Close browser and release Playwright resources.",
+            "inputSchema": {
+              "properties": {},
+              "title": "close_browserArguments",
+              "type": "object"
+            },
+            "outputSchema": {
+              "additionalProperties": true,
+              "title": "close_browserDictOutput",
+              "type": "object"
+            },
+            "icons": null,
+            "annotations": null,
+            "meta": null,
+            "execution": null
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "step": "launch_browser",
+      "started_at": "2026-02-26T09:29:56.764898+00:00",
+      "ended_at": "2026-02-26T09:29:57.103816+00:00",
+      "duration_ms": 338,
+      "ok": true,
+      "input": {
+        "headless": true,
+        "cdp_port": 34125
+      },
+      "output": {
+        "ok": true,
+        "message": "Browser launched successfully.",
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": null,
+        "tab_count": 0
+      },
+      "error": null
+    },
+    {
+      "step": "open_url",
+      "started_at": "2026-02-26T09:29:57.103830+00:00",
+      "ended_at": "2026-02-26T09:29:58.382824+00:00",
+      "duration_ms": 1278,
+      "ok": true,
+      "input": {
+        "url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+        "new_tab": true,
+        "wait_until": "domcontentloaded",
+        "timeout_ms": 60000
+      },
+      "output": {
+        "ok": true,
+        "message": "Navigation complete.",
+        "tab": {
+          "tab_id": "0183a68b",
+          "url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+          "title": "OrangeHRM",
+          "active": true,
+          "context_index": 0,
+          "page_index": 0
+        },
+        "http_status": 200,
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "0183a68b",
+        "tab_count": 1
+      },
+      "error": null
+    },
+    {
+      "step": "execute_javascript",
+      "started_at": "2026-02-26T09:29:58.382843+00:00",
+      "ended_at": "2026-02-26T09:29:58.388893+00:00",
+      "duration_ms": 6,
+      "ok": true,
+      "input": {
+        "tab_id": "0183a68b",
+        "script": "() => {\n  const username = document.querySelector('input[name=\"username\"]');\n  const password = document.querySelector('input[name=\"password\"]');\n  const submit = document.querySelector('button[type=\"submit\"]');\n  return {\n    url: location.href,\n    title: document.title,\n    readyState: document.readyState,\n    hasUsernameInput: !!username,\n    hasPasswordInput: !!password,\n    hasSubmitButton: !!submit,\n    hasDemoCredentialsText: (document.body?.innerText || '').includes('Admin')\n  };\n}"
+      },
+      "output": {
+        "ok": true,
+        "tab_id": "0183a68b",
+        "result": {
+          "url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+          "title": "OrangeHRM",
+          "readyState": "complete",
+          "hasUsernameInput": false,
+          "hasPasswordInput": false,
+          "hasSubmitButton": false,
+          "hasDemoCredentialsText": false
+        },
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "0183a68b",
+        "tab_count": 1
+      },
+      "error": null
+    },
+    {
+      "step": "execute_javascript",
+      "started_at": "2026-02-26T09:29:59.390078+00:00",
+      "ended_at": "2026-02-26T09:29:59.396572+00:00",
+      "duration_ms": 6,
+      "ok": true,
+      "input": {
+        "tab_id": "0183a68b",
+        "script": "() => {\n  const username = document.querySelector('input[name=\"username\"]');\n  const password = document.querySelector('input[name=\"password\"]');\n  const submit = document.querySelector('button[type=\"submit\"]');\n  return {\n    url: location.href,\n    title: document.title,\n    readyState: document.readyState,\n    hasUsernameInput: !!username,\n    hasPasswordInput: !!password,\n    hasSubmitButton: !!submit,\n    hasDemoCredentialsText: (document.body?.innerText || '').includes('Admin')\n  };\n}"
+      },
+      "output": {
+        "ok": true,
+        "tab_id": "0183a68b",
+        "result": {
+          "url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+          "title": "OrangeHRM",
+          "readyState": "complete",
+          "hasUsernameInput": false,
+          "hasPasswordInput": false,
+          "hasSubmitButton": false,
+          "hasDemoCredentialsText": false
+        },
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "0183a68b",
+        "tab_count": 1
+      },
+      "error": null
+    },
+    {
+      "step": "execute_javascript",
+      "started_at": "2026-02-26T09:30:00.397924+00:00",
+      "ended_at": "2026-02-26T09:30:00.405340+00:00",
+      "duration_ms": 7,
+      "ok": true,
+      "input": {
+        "tab_id": "0183a68b",
+        "script": "() => {\n  const username = document.querySelector('input[name=\"username\"]');\n  const password = document.querySelector('input[name=\"password\"]');\n  const submit = document.querySelector('button[type=\"submit\"]');\n  return {\n    url: location.href,\n    title: document.title,\n    readyState: document.readyState,\n    hasUsernameInput: !!username,\n    hasPasswordInput: !!password,\n    hasSubmitButton: !!submit,\n    hasDemoCredentialsText: (document.body?.innerText || '').includes('Admin')\n  };\n}"
+      },
+      "output": {
+        "ok": true,
+        "tab_id": "0183a68b",
+        "result": {
+          "url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+          "title": "OrangeHRM",
+          "readyState": "complete",
+          "hasUsernameInput": false,
+          "hasPasswordInput": false,
+          "hasSubmitButton": false,
+          "hasDemoCredentialsText": false
+        },
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "0183a68b",
+        "tab_count": 1
+      },
+      "error": null
+    },
+    {
+      "step": "execute_javascript",
+      "started_at": "2026-02-26T09:30:01.406389+00:00",
+      "ended_at": "2026-02-26T09:30:01.411925+00:00",
+      "duration_ms": 5,
+      "ok": true,
+      "input": {
+        "tab_id": "0183a68b",
+        "script": "() => {\n  const username = document.querySelector('input[name=\"username\"]');\n  const password = document.querySelector('input[name=\"password\"]');\n  const submit = document.querySelector('button[type=\"submit\"]');\n  return {\n    url: location.href,\n    title: document.title,\n    readyState: document.readyState,\n    hasUsernameInput: !!username,\n    hasPasswordInput: !!password,\n    hasSubmitButton: !!submit,\n    hasDemoCredentialsText: (document.body?.innerText || '').includes('Admin')\n  };\n}"
+      },
+      "output": {
+        "ok": true,
+        "tab_id": "0183a68b",
+        "result": {
+          "url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+          "title": "OrangeHRM",
+          "readyState": "complete",
+          "hasUsernameInput": true,
+          "hasPasswordInput": true,
+          "hasSubmitButton": true,
+          "hasDemoCredentialsText": true
+        },
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "0183a68b",
+        "tab_count": 1
+      },
+      "error": null
+    },
+    {
+      "step": "capture_screenshot",
+      "started_at": "2026-02-26T09:30:01.411986+00:00",
+      "ended_at": "2026-02-26T09:30:01.800609+00:00",
+      "duration_ms": 388,
+      "ok": true,
+      "input": {
+        "tab_id": "0183a68b",
+        "output_path": "/workspace/artifacts/orangehrm-harness/20260226T092956Z/01_login_page.png",
+        "full_page": true
+      },
+      "output": {
+        "ok": true,
+        "message": "Screenshot captured.",
+        "tab_id": "0183a68b",
+        "output_path": "/workspace/artifacts/orangehrm-harness/20260226T092956Z/01_login_page.png",
+        "file_size_bytes": 56407,
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "0183a68b",
+        "tab_count": 1
+      },
+      "error": null
+    },
+    {
+      "step": "execute_javascript",
+      "started_at": "2026-02-26T09:30:01.800625+00:00",
+      "ended_at": "2026-02-26T09:30:01.806550+00:00",
+      "duration_ms": 5,
+      "ok": true,
+      "input": {
+        "tab_id": "0183a68b",
+        "script": "() => {\n  const username = document.querySelector('input[name=\"username\"]');\n  const password = document.querySelector('input[name=\"password\"]');\n  const submit = document.querySelector('button[type=\"submit\"]');\n  if (!username || !password || !submit) {\n    return { submitted: false, reason: 'Missing login controls' };\n  }\n  username.focus();\n  username.value = 'Admin';\n  username.dispatchEvent(new Event('input', { bubbles: true }));\n  password.focus();\n  password.value = 'admin123';\n  password.dispatchEvent(new Event('input', { bubbles: true }));\n  setTimeout(() => submit.click(), 0);\n  return { submitted: true };\n}"
+      },
+      "output": {
+        "ok": true,
+        "tab_id": "0183a68b",
+        "result": {
+          "submitted": true
+        },
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "0183a68b",
+        "tab_count": 1
+      },
+      "error": null
+    },
+    {
+      "step": "execute_javascript",
+      "started_at": "2026-02-26T09:30:01.806566+00:00",
+      "ended_at": "2026-02-26T09:30:07.196201+00:00",
+      "duration_ms": 5389,
+      "ok": false,
+      "input": {
+        "tab_id": "0183a68b",
+        "script": "() => {\n  const breadcrumb = document.querySelector('.oxd-topbar-header-breadcrumb .oxd-text');\n  const userMenu = document.querySelector('.oxd-userdropdown-name');\n  return {\n    url: location.href,\n    title: document.title,\n    readyState: document.readyState,\n    isDashboardUrl: location.href.includes('/dashboard'),\n    breadcrumbText: breadcrumb ? breadcrumb.textContent?.trim() : null,\n    hasUserMenu: !!userMenu\n  };\n}"
+      },
+      "output": {
+        "ok": false,
+        "error": "Page.evaluate: Execution context was destroyed, most likely because of a navigation",
+        "error_type": "Error"
+      },
+      "error": "Page.evaluate: Execution context was destroyed, most likely because of a navigation"
+    },
+    {
+      "step": "execute_javascript",
+      "started_at": "2026-02-26T09:30:08.197408+00:00",
+      "ended_at": "2026-02-26T09:30:08.207582+00:00",
+      "duration_ms": 10,
+      "ok": true,
+      "input": {
+        "tab_id": "0183a68b",
+        "script": "() => {\n  const breadcrumb = document.querySelector('.oxd-topbar-header-breadcrumb .oxd-text');\n  const userMenu = document.querySelector('.oxd-userdropdown-name');\n  return {\n    url: location.href,\n    title: document.title,\n    readyState: document.readyState,\n    isDashboardUrl: location.href.includes('/dashboard'),\n    breadcrumbText: breadcrumb ? breadcrumb.textContent?.trim() : null,\n    hasUserMenu: !!userMenu\n  };\n}"
+      },
+      "output": {
+        "ok": true,
+        "tab_id": "0183a68b",
+        "result": {
+          "url": "https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index",
+          "title": "OrangeHRM",
+          "readyState": "complete",
+          "isDashboardUrl": true,
+          "breadcrumbText": null,
+          "hasUserMenu": false
+        },
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "0183a68b",
+        "tab_count": 1
+      },
+      "error": null
+    },
+    {
+      "step": "execute_javascript",
+      "started_at": "2026-02-26T09:30:09.208827+00:00",
+      "ended_at": "2026-02-26T09:30:09.214933+00:00",
+      "duration_ms": 6,
+      "ok": true,
+      "input": {
+        "tab_id": "0183a68b",
+        "script": "() => {\n  const breadcrumb = document.querySelector('.oxd-topbar-header-breadcrumb .oxd-text');\n  const userMenu = document.querySelector('.oxd-userdropdown-name');\n  return {\n    url: location.href,\n    title: document.title,\n    readyState: document.readyState,\n    isDashboardUrl: location.href.includes('/dashboard'),\n    breadcrumbText: breadcrumb ? breadcrumb.textContent?.trim() : null,\n    hasUserMenu: !!userMenu\n  };\n}"
+      },
+      "output": {
+        "ok": true,
+        "tab_id": "0183a68b",
+        "result": {
+          "url": "https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index",
+          "title": "OrangeHRM",
+          "readyState": "complete",
+          "isDashboardUrl": true,
+          "breadcrumbText": null,
+          "hasUserMenu": false
+        },
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "0183a68b",
+        "tab_count": 1
+      },
+      "error": null
+    },
+    {
+      "step": "execute_javascript",
+      "started_at": "2026-02-26T09:30:10.215655+00:00",
+      "ended_at": "2026-02-26T09:30:10.221879+00:00",
+      "duration_ms": 6,
+      "ok": true,
+      "input": {
+        "tab_id": "0183a68b",
+        "script": "() => {\n  const breadcrumb = document.querySelector('.oxd-topbar-header-breadcrumb .oxd-text');\n  const userMenu = document.querySelector('.oxd-userdropdown-name');\n  return {\n    url: location.href,\n    title: document.title,\n    readyState: document.readyState,\n    isDashboardUrl: location.href.includes('/dashboard'),\n    breadcrumbText: breadcrumb ? breadcrumb.textContent?.trim() : null,\n    hasUserMenu: !!userMenu\n  };\n}"
+      },
+      "output": {
+        "ok": true,
+        "tab_id": "0183a68b",
+        "result": {
+          "url": "https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index",
+          "title": "OrangeHRM",
+          "readyState": "complete",
+          "isDashboardUrl": true,
+          "breadcrumbText": "Dashboard",
+          "hasUserMenu": true
+        },
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "0183a68b",
+        "tab_count": 1
+      },
+      "error": null
+    },
+    {
+      "step": "capture_screenshot",
+      "started_at": "2026-02-26T09:30:10.221947+00:00",
+      "ended_at": "2026-02-26T09:30:10.390864+00:00",
+      "duration_ms": 168,
+      "ok": true,
+      "input": {
+        "tab_id": "0183a68b",
+        "output_path": "/workspace/artifacts/orangehrm-harness/20260226T092956Z/02_dashboard.png",
+        "full_page": true
+      },
+      "output": {
+        "ok": true,
+        "message": "Screenshot captured.",
+        "tab_id": "0183a68b",
+        "output_path": "/workspace/artifacts/orangehrm-harness/20260226T092956Z/02_dashboard.png",
+        "file_size_bytes": 123510,
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "0183a68b",
+        "tab_count": 1
+      },
+      "error": null
+    },
+    {
+      "step": "create_tab",
+      "started_at": "2026-02-26T09:30:10.390887+00:00",
+      "ended_at": "2026-02-26T09:30:11.536631+00:00",
+      "duration_ms": 1145,
+      "ok": true,
+      "input": {
+        "url": "https://www.orangehrm.com/open-source"
+      },
+      "output": {
+        "ok": true,
+        "message": "Tab created.",
+        "tab": {
+          "tab_id": "dcea92e3",
+          "url": "https://www.orangehrm.com/open-source",
+          "title": "Open Source | OrangeHRM",
+          "active": true,
+          "context_index": 0,
+          "page_index": 1
+        },
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "dcea92e3",
+        "tab_count": 2
+      },
+      "error": null
+    },
+    {
+      "step": "execute_javascript",
+      "started_at": "2026-02-26T09:30:13.538951+00:00",
+      "ended_at": "2026-02-26T09:30:13.548376+00:00",
+      "duration_ms": 9,
+      "ok": true,
+      "input": {
+        "tab_id": "dcea92e3",
+        "script": "() => {\n  const heading = document.querySelector('h1, h2');\n  return {\n    url: location.href,\n    title: document.title,\n    heading: heading ? heading.textContent?.trim() : null\n  };\n}"
+      },
+      "output": {
+        "ok": true,
+        "tab_id": "dcea92e3",
+        "result": {
+          "url": "https://www.orangehrm.com/open-source",
+          "title": "Open Source | OrangeHRM",
+          "heading": "Solutions"
+        },
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "dcea92e3",
+        "tab_count": 2
+      },
+      "error": null
+    },
+    {
+      "step": "capture_screenshot",
+      "started_at": "2026-02-26T09:30:13.548483+00:00",
+      "ended_at": "2026-02-26T09:30:13.624493+00:00",
+      "duration_ms": 76,
+      "ok": true,
+      "input": {
+        "tab_id": "dcea92e3",
+        "output_path": "/workspace/artifacts/orangehrm-harness/20260226T092956Z/03_open_source_page.png",
+        "full_page": true
+      },
+      "output": {
+        "ok": true,
+        "message": "Screenshot captured.",
+        "tab_id": "dcea92e3",
+        "output_path": "/workspace/artifacts/orangehrm-harness/20260226T092956Z/03_open_source_page.png",
+        "file_size_bytes": 122970,
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "dcea92e3",
+        "tab_count": 2
+      },
+      "error": null
+    },
+    {
+      "step": "list_tabs",
+      "started_at": "2026-02-26T09:30:13.624512+00:00",
+      "ended_at": "2026-02-26T09:30:13.631339+00:00",
+      "duration_ms": 6,
+      "ok": true,
+      "input": {},
+      "output": {
+        "ok": true,
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "dcea92e3",
+        "tab_count": 2,
+        "tabs": [
+          {
+            "tab_id": "0183a68b",
+            "url": "https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index",
+            "title": "OrangeHRM",
+            "active": false,
+            "context_index": 0,
+            "page_index": 0
+          },
+          {
+            "tab_id": "dcea92e3",
+            "url": "https://www.orangehrm.com/open-source",
+            "title": "Open Source | OrangeHRM",
+            "active": true,
+            "context_index": 0,
+            "page_index": 1
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "step": "switch_tab",
+      "started_at": "2026-02-26T09:30:13.631352+00:00",
+      "ended_at": "2026-02-26T09:30:13.636061+00:00",
+      "duration_ms": 4,
+      "ok": true,
+      "input": {
+        "tab_id": "0183a68b"
+      },
+      "output": {
+        "ok": true,
+        "message": "Switched to tab 0183a68b.",
+        "tab": {
+          "tab_id": "0183a68b",
+          "url": "https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index",
+          "title": "OrangeHRM",
+          "active": true,
+          "context_index": 0,
+          "page_index": 0
+        },
+        "browser_running": true,
+        "browser_origin": "launched",
+        "cdp_http_url": "http://127.0.0.1:34125",
+        "cdp_ws_url": "ws://127.0.0.1:34125/devtools/browser/992bdafd-ae34-43dc-bf47-063c71a498f4",
+        "browser_version": "HeadlessChrome/145.0.7632.6",
+        "active_tab_id": "0183a68b",
+        "tab_count": 2
+      },
+      "error": null
+    },
+    {
+      "step": "close_browser",
+      "started_at": "2026-02-26T09:30:13.636074+00:00",
+      "ended_at": "2026-02-26T09:30:13.684647+00:00",
+      "duration_ms": 48,
+      "ok": true,
+      "input": {},
+      "output": {
+        "ok": true,
+        "message": "Browser closed.",
+        "browser_running": false,
+        "tab_count": 0
+      },
+      "error": null
+    }
+  ]
+}
