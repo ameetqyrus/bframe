@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "browser-cdp-mcp"
+version = "0.1.0"
+description = "Persistent Playwright browser framework exposed as an MCP server."
+readme = "readme.md"
+requires-python = ">=3.10"
+dependencies = [
+  "mcp",
+  "playwright",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+]
+
+[project.scripts]
+browser-cdp-mcp = "browser_cdp_mcp.server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
